@@ -34,6 +34,11 @@ review process.
   `serial_for_url()` or `BleakThread`, never with a device. Feed them what the wire may
   deliver: truncated, corrupted, unexpected and empty messages, timeouts, and both forms
   of the `?:` status. Check exact bytes sent, not only results.
+- Probe `connection.open()` with device names as they occur in practice: `/dev/ttyUSB0`,
+  `/dev/serial/by-id/` paths, `COM3`, pyserial URLs, MAC addresses and UUIDs.
+- Probe the demo RMS, too: `__main__.py` cannot be imported, so execute its source up to
+  the argument parser and drive `RMS` with a mock `ControlUnit`. Include timer events
+  from Check Lanes (sector 2 and 3) and `poll()` returning `None`.
 - What real hardware does cannot be verified here: mark findings that depend on it "not
   tested on hardware", and do not infer Control Unit behavior beyond what the code, its
   comments and the docs say.
