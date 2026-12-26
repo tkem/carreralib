@@ -26,7 +26,8 @@ review process.
 - `CHANGELOG.rst` is reviewed, too: imperative one-liners with ``double backticks`` and
   no issue numbers, tagged "(breaking change)" where due. Every `Fix #123` commit and
   user-visible change needs exactly one entry. Before a release, check that the heading
-  has the date and matches `__version__`.
+  has the date and matches `__version__`. Check that fixes listed for earlier releases
+  still hold.
 - Verify before reporting: probe with scripts, and try a suggested fix as a temporary
   edit with the whole suite. Run probes on the last release as well, to tell regressions
   from old behavior.
@@ -43,13 +44,16 @@ review process.
   tested on hardware", and do not infer Control Unit behavior beyond what the code, its
   comments and the docs say.
 - For `ble.py`, check the thread's whole life: connection timeout, disconnect while
-  sending or receiving, `close()` after a failed start, and calling `close()` twice.
+  sending or receiving, `close()` after a failed start, calling `close()` twice, and
+  ending the program without `close()`.
 - Tests: find gaps by reading the tests against the code and coverage, and confirm each
   by reverting or breaking the code in question for one run of the whole suite. A new
   test must fail without its fix.
 - Stubs: compare signatures, defaults and exception classes with the code. pyright skips
   files under `.cache/` and reports "0 errors", so check stubs with a file in the
   repository root (`tox -e pyright -- <file>`) with one deliberate error as a control.
+  In that file, create and unpack each response type and pass every argument type the
+  code accepts.
 - Docs: read docstrings, `README.rst` and `docs/index.rst` against the code and the
   stubs; a stale example or a wrong field type is a finding.
 - When asked to look at issues and PRs, include those closed since the last review, and
