@@ -7,8 +7,8 @@ tag, so all code findings apply to the release, too. Open issues and PRs were no
 reviewed.
 
 **CI status:** `tox -p auto` passes on CPython 3.13.18 (3 tests, pyright 0 errors); no
-other interpreter run here. Actions has no runs in the reviewed fork, and upstream runs
-were not checked.
+other interpreter run here. Actions is green for the reviewed code (3.10–3.15,
+3.13t–3.15t, PyPy 3.10 and 3.11).
 **Coverage:** 25% with branches: `protocol.py` 75%, `connection.py` 46%, `cu.py` 33%,
 `serial.py`, `ble.py`, `fw.py` and `__main__.py` 0%.
 
